@@ -39,6 +39,78 @@ _components/mylabel/meta.json_
 
 # Actions
 
-Actions are used for defining 
+Actions are used for defining what happens after certain user actions - clicking a button, starting a medical form, completing a medical form, etc.
+
+## Action types
+
+### custom
+The result of this action - the object specified in the **data** attribute will be added to the protocol data.
+
+e.g.
+```
+{
+    "actions": [
+        {
+            "type": "custom",
+            "data": {
+                "welcome": true
+            }
+        }
+    ]
+    ...
+}
+```
+
+### remove
+The result of this action - the objects of the types specified in the **type** attribute will be removed from the protocol data.
+
+e.g.
+```
+{
+    "actions": [
+        {
+            "type": "remove",
+            "items": [
+                "form",
+                "notification"
+            ]
+            ...
+        }
+    ]
+    ...
+}
+```
+
+### expression
+The result of this action - the specified expression (JavaScript method) will be executed.
+
+e.g.
+```
+{
+    "bindings": [
+        {
+            "type": "invisible",
+            "expression": "isInvisible"
+        }
+    ]
+    ...
+}
+```
 
 # Expressions
+Expressions are JavaScript methods defined in the default exported class in the _expressions.jsx_ file placed in the component's folder.
+
+The class receives the whole protocol in its constructor.
+
+e.g.
+```
+export default class MyComponent {
+    constructor(protocol) {
+        this.protocol = protocol;
+    }
+
+    isInvisible() {
+        return (this.protocol.clientItems || []).some(x => x.myCustomData);
+    }
+}
+```
