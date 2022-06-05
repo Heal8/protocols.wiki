@@ -40,6 +40,12 @@ _components/mylabel/meta.json_
 # Actions
 
 Actions are used for defining what happens after certain user actions - clicking a button, starting a medical form, completing a medical form, etc.
+Action's attributes are:
+- **type** - **custom**, **remove** or **expression**
+- **expression** - the name of the JavaScript method
+- **event** - the event that triggers this action. This could vary between widgets. For example the **protocolform** widgets support events **start** and **complete**
+- **source** - the source id of the inner component (e.g. one of the used forms) that triggered the event. Currently used only by the **protocolform** widget
+- **items** - used only by the **remove** action
 
 ## Action types
 
@@ -87,10 +93,11 @@ The result of this action - the specified expression (JavaScript method) will be
 e.g.
 ```
 {
-    "bindings": [
+    "actions": [
         {
-            "type": "invisible",
-            "expression": "isInvisible"
+            "type": "expression",
+            "expression": "start",
+            "event": "start"
         }
     ]
     ...
