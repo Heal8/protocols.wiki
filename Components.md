@@ -7,7 +7,7 @@ The **custom** component doesn't have any specific data items or actions associa
 The **medicalForm** component can hold one or more Healee medical forms in it. The actions and expressions used in this component could define the behavior of each form after completion. It's typically used by the protocolform widget.
 
 ## pages
-The **pages** component can specify default data model to be used for recording data in one or several views / screens / pages. It is typically used by the protocolpages widget.
+The **pages** component can specify default data model to be used for recording data in one or several views (screens / pages). It is typically used by the protocolpages widget.
 
 ## bookAppointment
 The **bookAppointment** component is typically used by the protocolbook widget.
