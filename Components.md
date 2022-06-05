@@ -121,3 +121,24 @@ export default class MyComponent {
     }
 }
 ```
+
+Expressions that receive items to be recorded in the clientItems collections could manipulate the items by adding new items or deleting existing items before they got pushed to the server.
+For example an expression that is triggered upon medical form completion could add additional items to the items collection.
+
+```
+formCompleted(items) {
+    return [
+        ...items,
+        {
+            type: "notification",
+            pushNotification: true,
+            group: "customGroup",
+            recurrence: {
+                startDate: new Date(),
+                period: "Month",
+                value: 1
+            }
+        }
+    ];
+}
+```
