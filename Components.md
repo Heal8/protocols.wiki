@@ -14,9 +14,28 @@ The **bookAppointment** component is typically used by the protocolbook widget.
 
 # Bindings
 
-Bindings are used for binding widgets' states (visibility, text, html, value, checked, etc.) to data selectors (not supported yet) or to expressions (JavaScript methods). Whenever the state of a protocol changes, bindings are reevaluated.
+Bindings are used for binding widgets' states (visibility, text, html, value, checked, etc.) to data selectors (**_not supported yet_**) or to expressions (JavaScript methods). Whenever the state of the protocol changes, bindings are reevaluated.
 
+The binding type attribute could be **boolean**, **text** or _any other string_. When it's **boolean** or **string** it can be omitted when binding via `getBoolean` or `getText`
 
+E.g.
+
+_layout.pug_
+```
+.label(data-component-id="mylabel" data-bind="invisible: getBoolean('mylabel')") Label
+```
+_components/mylabel/meta.json_
+```
+{
+    "bindings": [
+        {
+            "type": "boolean",
+            "expression": "..."
+        }
+    ]
+    ...
+}
+```
 
 # Actions
 
