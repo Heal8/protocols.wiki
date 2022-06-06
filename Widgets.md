@@ -33,9 +33,9 @@ div(data-role="protocolpages" data-component-id="mypages" data-start-button="tru
             a(data-role="button" data-action="finish") Finish
 ```
 
-## protocolbook
+## protocolproviders
 
-A widget used to display the doctors associated with this protocol. Additional filters could be applied.
+A widget used to display the providers (doctors / specialists) associated with this protocol. Additional filters could be applied.
 
 # Kendo UI widgets
 
