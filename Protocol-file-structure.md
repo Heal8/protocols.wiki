@@ -12,6 +12,5 @@
 
 Every component encapsulates the default model and the behavior behind protocol widgets used in the protocol's html.
 
-- _info.json_: main information about the component. Supported fields: kind, languages
 - _meta.json_: the meta information about the component. Supported fields: default, bindings, forms, actions
 - _expressions.jsx_: a JavaScript class defining all the expressions used in bindings and actions
