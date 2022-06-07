@@ -6,7 +6,10 @@ The binding type attribute could be **boolean**, **text** or _any other string_.
 
 E.g.
 
-_layout.pug_
+
+***
+
+_layout-implicit-binding.pug_
 ```
 .label(data-component-id="mylabel" data-bind="invisible: getBoolean('mylabel')") Label
 ```
@@ -16,6 +19,25 @@ _components/mylabel/meta.json_
     "bindings": [
         {
             "type": "boolean",
+            "expression": "..."
+        }
+    ]
+    ...
+}
+```
+
+***
+
+_layout-explicit-binding.pug_
+```
+.label(data-component-id="mylabel" data-bind="invisible: getBoolean('mylabel.isInvisible')") Label
+```
+_components/mylabel/meta.json_
+```
+{
+    "bindings": [
+        {
+            "type": "isInvisible",
             "expression": "..."
         }
     ]
@@ -126,5 +148,55 @@ formCompleted(items) {
             }
         }
     ];
+}
+```
+
+# Items
+
+Items are special objects that can be added to the clientItems collection by intercepting the respective events (form completion, pages widget finish, etc.) thus triggering specific workflows.
+
+Special item types are:
+
+## notification
+
+The **notification** item is used for triggering the pattern for reminders to be sent from the server (and added to the serverItems collection) at a specific date and time or having a pattern for recurrence.
+
+```
+{
+    type: "notification",
+    pushNotification?: boolean, // should the client be notified via a push notification (web or native)
+    group: string, // unique identifier which could be used for overwriting notifications/reminders of the same group
+    data: any, // object used for holding specific reminder data
+    date?: Date, // if the reminder should be send at a specific date (one time)
+    recurrence?: { // if reminders should be send with a recurrence pattern
+        startDate: Date,
+        period: string, // heal.client.protocolOperations.consts.[YEAR_PERIOD|MONTH_PERIOD|DAY_PERIOD|HOUR_PERIOD|MINUTE_PERIOD]
+        value: number, // the value that should be used for the period. e.g. 5 DAY_PERIOD
+        endBy?: Date, // end the recurrence by the end of this date
+        endAfter?: number, // end the recurrence after that many occurrences
+        skipEvery?: number // skip every X occurrence of this reminder
+    }
+}
+```
+
+## remove
+
+The **remove** item is used to remove specific client items (by their IDs) from the clientItems collection.
+
+```
+{
+    type: "remove",
+    items: [] // array of the client items' IDs
+}
+```
+
+## custom
+
+The **custom** item is just a convention for marking an item holding custom data.
+
+```
+{
+    type: "custom",
+    data: {} // custom data object
 }
 ```
