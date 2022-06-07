@@ -155,9 +155,9 @@ formCompleted(items) {
 
 Items are special objects that can be added to the clientItems collection by intercepting the respective events (form completion, pages widget finish, etc.) thus triggering specific workflows.
 
-Special item types are:
+## Item types
 
-## notification
+### notification
 
 The **notification** item is used for triggering the pattern for reminders to be sent from the server (and added to the serverItems collection) at a specific date and time or having a pattern for recurrence.
 
@@ -179,7 +179,7 @@ The **notification** item is used for triggering the pattern for reminders to be
 }
 ```
 
-## remove
+### remove
 
 The **remove** item is used to remove specific client items (by their IDs) from the clientItems collection.
 
@@ -190,7 +190,7 @@ The **remove** item is used to remove specific client items (by their IDs) from 
 }
 ```
 
-## custom
+### custom
 
 The **custom** item is just a convention for marking an item holding custom data.
 
