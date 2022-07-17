@@ -33,7 +33,7 @@ const src = heal.client.protocolOperations.getResUrl(this.protocol, "hello.png")
 
 # Waiting for resources to load #
 
-When some resources should be loaded before the protocol becomes visible, the **preloads** attribute in the _info.json_ file should be used, together with the **resourceLoaded** binding.
+When some resources should be loaded before the protocol becomes visible, the **preloads** attribute in the root (main protocol's) _info.json_ file should be used, together with the **resourceLoaded** binding.
 
 Example (_info.json_):
 ```
