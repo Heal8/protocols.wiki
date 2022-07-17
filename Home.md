@@ -5,4 +5,5 @@ Welcome to Healee Digital Health Protocols's wiki!
 3. [[Protocol data structure]]
 4. [[Components]]
 5. [[Widgets]]
-6. [[Debugging]]
+6. [[Localization]]
+7. [[Debugging]]
