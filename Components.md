@@ -95,6 +95,23 @@ e.g.
 }
 ```
 
+### startComponent
+The result of this action - the widget that is responsible for a component will be started when the specified event is triggered.
+
+e.g.
+```
+{
+    "actions": [
+        {
+            "type": "startComponent",
+            "component": "[componentId]", // the id of the component to be started
+            "event": "complete"
+        }
+    ]
+    ...
+}
+```
+
 ### expression
 The result of this action - the specified expression (JavaScript method) will be executed.
 
@@ -198,5 +215,16 @@ The **custom** item is just a convention for marking an item holding custom data
 {
     type: "custom",
     data: {} // custom data object
+}
+```
+
+### startComponent
+
+The **startComponent** item is used for starting a widget that is responsible for a specific component.
+
+```
+{
+    "type": "startComponent",
+    "component": "[componentId]" // the id of the component to be started
 }
 ```
