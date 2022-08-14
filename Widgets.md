@@ -18,6 +18,7 @@ A widget used to show a separate view or a sequence of views.
 Specific attributes for this widget:
 - **data-pages** - marks the holder of the elements which are used as pages / views
 - **data-action** - could be set to **next** or **finish**. Marks the element that shows the next page / view or the element that closes the nested pages
+- **data-close-on-back** - boolean property specifying whether the back button should take the user to the protocol's home page or to the previous page
 
 e.g.
 
