@@ -29,7 +29,7 @@ color (optional): The main protocol's color.
 Every component encapsulates the default model and the behavior behind protocol widgets used in the protocol's html.
 
 - _meta.json_: the meta information about the component. Supported fields: default, bindings, forms, actions
-- _expressions.(jsx|tsx)_: a JavaScript / TypeScript class defining all the expressions used in bindings and actions
+- _expressions.(jsx|tsx)_: a JavaScript / TypeScript class defining all the expressions used in bindings and actions. The name of the class should be in [pascal case](https://en.wiktionary.org/wiki/Pascal_case) (e.g. MyComponent), while the name of the component's folder should be the same but in [camel case](https://en.wikipedia.org/wiki/Camel_case) (e.g. myComponent).
 - _info.json_: main information about the component (supported languages)
 
 ### Component _info.json_ properties
