@@ -2,7 +2,7 @@
 
 Bindings are used for binding widgets' states (visibility, text, html, value, checked, etc.) to data selectors (**_not supported yet_**) or to expressions (JavaScript methods). Whenever the state of the protocol changes, bindings are reevaluated.
 
-The binding type attribute could be **boolean**, **text** or _any other string_. When it's **boolean** or **string** it can be omitted when binding via the `getBoolean`, `getText` or `getFunc` methods.
+The binding type attribute could be **boolean**, **text** or _any other string_. When it's **boolean** or **string** it can be omitted when binding via the `getBoolean` or `getText`. Other methods that can be used in bindings are `getObj` (binding to an object - e.g. to a datasource) and `getFunc` (binding an event to a method).
 
 E.g.
 
@@ -49,7 +49,7 @@ _components/mylabel/meta.json_
 
 Actions are used for defining what happens after certain user actions - clicking a button, starting a medical form, completing a medical form, etc.
 Action's attributes are:
-- **type** - **custom**, **remove** or **expression**
+- **type** - **custom**, **remove**, **startComponent**, **load**, **expression** or **loadReact**
 - **expression** - the name of the JavaScript method
 - **event** - the event that triggers this action. This could vary between widgets. For example the **protocolform** widgets support events **start** and **complete**
 - **source** - the source id of the inner component (e.g. one of the used forms) that triggered the event. Currently used only by the **protocolform** widget
@@ -112,6 +112,22 @@ e.g.
 }
 ```
 
+### load
+The result of this action - start an expression when the protocol loads.
+
+e.g.
+```
+{
+    "actions": [
+        {
+            "type": "load",
+            "expression": "start" // the JavaScript method to start on load
+        }
+    ]
+    ...
+}
+```
+
 ### expression
 The result of this action - the specified expression (JavaScript method) will be executed.
 
@@ -123,6 +139,23 @@ e.g.
             "type": "expression",
             "expression": "start",
             "event": "start"
+        }
+    ]
+    ...
+}
+```
+
+### loadReact
+The result of this action - .
+
+e.g.
+```
+{
+    "actions": [
+        {
+            "type": "loadReact",
+            "expression": "getComponent", // a JavaScript method in the expressions file that returns an instance of a React component
+            "elementId": "myReactRoot" // the id of the element placed in layout.pug that will be used as a root for the React component
         }
     ]
     ...
