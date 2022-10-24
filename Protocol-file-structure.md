@@ -8,6 +8,7 @@
 - _templates.pug_: custom Kendo UI item templates used (if used) by the protocol's Kendo UI widgets
 - _stylesheet.less_: the protocol's css
 - _icon.svg_: the protocol's icon
+- _tabIcon.svg_: the protocol's tab icon (if **tabName** is set)
 
 ### Protocol _info.json_ properties
 ```
@@ -19,7 +20,6 @@ hasProviders (optional): Boolean value indicating whether when installed the pro
 canRemove (optional): Boolean value indicating whether the user can uninstall the protocol.
 isDefault (optional): Boolean value indicating whether the protocol is installed by default for every user.
 tabName (optional): The name of the tab / section (if the protocol is available as part of Healee's main navigation).
-tabIcon (optional): The tab's icon (when tabName is set).
 tabIndex (optional): The tab's index (then tabName is set).
 color (optional): The main protocol's color.
 ```
