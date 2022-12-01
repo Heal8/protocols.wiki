@@ -92,6 +92,78 @@ div(data-role="protocolform" data-component-id="myform") Click to start
 Here is a list of all supported types:
 ```
 freetext, multichoice, singlechoice, select_doctor, select_value, form_file_upload, form_select_date, select_from_range, signature
+	"forms": [
+		{
+			"id": "default",
+			"languages": [
+				"en"
+			],
+			"formName": "Main title goes here",
+			"patientDetails": {
+				"skip": true
+			},
+			"questions": [
+				{
+					"id": "birthDate",
+					"q": "Birthday",
+					"type": "form_select_date"
+				},
+				{
+					"id": "hasTemperature",
+					"q": "Do you have temperature?",
+					"type": "yes_no",
+					"choices": [
+						{
+							"text": "Yes",
+							"id": "Yes"
+						},
+						{
+							"text": "No, not at the moment.",
+							"id": "No"
+						}
+					]
+				},
+				{
+					"id": "firstSimptoms",
+					"q": "When have you felt sick",
+					"type": "singlechoice",
+					"choices": [
+						{
+							"text": "Yesterday",
+							"id": "yesterday"
+						},
+						{
+							"text": "Today",
+							"id": "today"
+						},
+						{
+							"text": "Two days ago",
+							"id": "2daysago"
+						}
+					]
+				},
+				{
+					"id": "conditionalQuestion",
+					"condition": {
+						"id": "firstSimptoms",
+						"eq": "yesterday"
+					},
+					"q": "Do you have any other simptoms since yesterday?",
+					"type": "singlechoice",
+					"choices": [
+						{
+							"text": "Answer 1",
+							"id": "answer1id"
+						},
+						{
+							"text": "Answer 2",
+							"id": "answer2id"
+						}
+					]
+				}
+			]
+		}
+	]
 ```
 
 ## protocolpages
