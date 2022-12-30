@@ -10,6 +10,12 @@
 - _icon.svg_: the protocol's icon
 - _tabIcon.svg_: the protocol's tab icon (if **tabName** is set)
 
+## Folders
+
+- _components_: [components](https://mustache.github.io/) are split as subfolders within the `components` folder. The name of the folder is the id of the component.
+- _res_: protocol [resource files](https://github.com/Heal8/protocols/wiki/Resources#resource-files) - images, video files, etc.
+- _mail-templates_: [mustache](https://mustache.github.io/) mail templates which could be used by reminders that send emails
+
 ### Protocol _info.json_ properties
 ```
 name (required): Protocol's name. Could be localized, e.g.: en: My Protocol, de: Mein Protokoll
