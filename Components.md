@@ -229,6 +229,15 @@ The **notification** item is used for triggering the pattern for reminders to be
 }
 ```
 
+If `notification.data` contains a `mail` field, it's used for sending an email when a reminder is triggered.
+```
+mail: {
+    to?: string, // the recipient's email address. If not provided, the email is taken from user's profile.
+    subject: string, // the subject of the email
+    template: string // the name of the mustache template in the [mail-templates] folder (without the .mustache extension)
+}
+```
+
 ### remove
 
 The **remove** item is used to remove specific client items (by their IDs) from the clientItems collection.
