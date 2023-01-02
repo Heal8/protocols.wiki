@@ -1,3 +1,5 @@
+# Navigating to a protocol
+
 Users can be navigated to a specific protocol via deep links.
 
 E.g.
