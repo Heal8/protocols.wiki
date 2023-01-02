@@ -1,11 +1,13 @@
 # Bindings
 
-Bindings are used for binding widgets' states (visibility, text, html, value, checked, etc.) to data selectors (**_not supported yet_**) or to expressions (JavaScript methods). Whenever the state of the protocol changes, bindings are reevaluated.
+Bindings are used for binding widgets' states (visibility, text, html, value, checked, etc.) to data selectors (short code snippets) or to expressions (JavaScript methods). Whenever the state of the protocol changes, bindings are reevaluated.
 
+## Expression bindings
+
+The code for the binding evaluation is located in the `expressions.jsx` / `expressions.tsx` file.
 The binding type attribute could be **boolean**, **text** or _any other string_. When it's **boolean** or **string** it can be omitted when binding via the `getBoolean` or `getText`. Other methods that can be used in bindings are `getObj` (binding to an object - e.g. to a datasource) and `getFunc` (binding an event to a method).
 
 E.g.
-
 
 ***
 
@@ -39,6 +41,47 @@ _components/mylabel/meta.json_
         {
             "type": "isInvisible",
             "expression": "..."
+        }
+    ]
+    ...
+}
+```
+
+**Note:** _Expression bindings are the default bindings and their declarations could be omitted from the `meta.json` file._
+
+E.g.
+
+_layout.pug_
+```
+.label(data-component-id="mylabel" data-bind="invisible: getBoolean('mylabel.shouldHideLabel')") Label
+```
+_components/mylabel/expressions.jsx_
+```
+export default class Mylabel {
+    shouldHideLabel() {
+        return (this.protocol.clientItems || []).some(x => x.welcome);
+    }
+}
+```
+
+## Data selector bindings
+
+The code for the binding evaluation is located directly in the `meta.json` file.
+
+E.g.
+
+_layout-explicit-binding.pug_
+```
+.label(data-component-id="mylabel" data-bind="invisible: getBoolean('mylabel.isInvisible')") Label
+```
+
+_components/mylabel/meta.json_
+```
+{
+    "bindings": [
+        {
+            "type": "isInvisible",
+            "selector": "((clientItems || []).some(x => x.welcome) || (clientItems || []).some(x => x.medicalFormData))"
         }
     ]
     ...
