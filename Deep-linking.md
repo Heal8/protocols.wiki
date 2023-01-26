@@ -15,4 +15,4 @@ When navigating to a tabbed protocol (protocol which appears as part of Healee's
 
 E.g.
 
-`https://[my-healee-domain]/app-request/protocol/tab-[protocol-id]/[component-id]/[parameter]`
+`https://[my-healee-domain]/app-request/protocol/tab-[protocol-id]+[component-id]+[parameter]`
