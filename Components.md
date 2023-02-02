@@ -189,7 +189,7 @@ e.g.
 ```
 
 ### loadReact
-The result of this action - .
+The result of this action - A React component will be rendered, using the element having [elementId] as an ID, as a root element.
 
 e.g.
 ```
