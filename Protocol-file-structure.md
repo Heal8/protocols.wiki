@@ -28,6 +28,8 @@ isDefault (optional): Boolean value indicating whether the protocol is installed
 tabName (optional): The name of the tab / section (if the protocol is available as part of Healee's main navigation).
 tabIndex (optional): The tab's index (then tabName is set).
 color (optional): The main protocol's color.
+termsLink (optional): Link to the terms & conditions page. If set, the user will be asked for accepting the terms and conditions before installing the protocol.
+privacyLink (optional): Link to the privacy policy page. If set, the user will be asked for accepting the privacy policy before installing the protocol.
 ```
 
 ## Component files
