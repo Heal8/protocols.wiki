@@ -155,6 +155,22 @@ e.g.
 }
 ```
 
+### copy
+The result of this action - the result of the action triggered on a certain event will be added to the `clientItems` collections. Usually this action is used when there's no expression handling a particular event.
+
+e.g.
+```
+{
+    "actions": [
+        {
+            "type": "copy",
+            "event": "complete"
+        }
+    ]
+    ...
+}
+```
+
 ### load
 The result of this action - start an expression when the protocol loads.
 
