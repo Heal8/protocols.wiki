@@ -288,7 +288,10 @@ The **notification** item is used for triggering the pattern for reminders to be
 }
 ```
 
+If `notification.data` contains a `text` field, it's used for sending the push notification message (if `pushNotification` is true).
+
 If `notification.data` contains a `mail` field, it's used for sending an email when a reminder is triggered.
+
 ```
 mail: {
     to?: string, // the recipient's email address. If not provided, the email is taken from user's profile.
