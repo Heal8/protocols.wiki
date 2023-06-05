@@ -300,6 +300,15 @@ mail: {
 }
 ```
 
+If `notification.data` contains an `sms` field, it's used for sending an SMS message when a reminder is triggered.
+
+```
+sms: {
+    phoneNumber?: string, // the recipient's phone number. If not provided, the phone number is taken from user's profile.
+    message: string // the content of the SMS message that will be sent
+}
+```
+
 ### remove
 
 The **remove** item is used to remove specific client items (by their IDs) from the clientItems collection.
